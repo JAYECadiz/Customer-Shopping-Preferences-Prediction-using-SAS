@@ -530,8 +530,7 @@ proc print data = Group1.projectDef1 (obs = 5);run;
 
 ods graphics on;
 proc logistic data=Group1.projectDef1 descending ;
-	class Category  Discount_Applied Gender_Male Gender_Female Payment_Method With_Promo_Code Without_Promo_Code Season Shipping_Type Size Subs 
-	Age Purchase_Amount__USD_ Previous_Purchases Review_Rating Region Primary_Color; 
+	class Category  Discount_Applied Gender_Male Gender_Female Payment_Method With_Promo_Code Without_Promo_Code Season Shipping_Type Size Subs Region Primary_Color; 
 	model Purchase_Category = Age Previous_Purchases Purchase_Amount__USD_ Category Discount_Applied Gender_Male Gender_Female Payment_Method
        With_Promo_Code Without_Promo_Code Season Shipping_Type Size Subs  Region Primary_Color;
 run;
@@ -564,8 +563,7 @@ run;
 
 ods graphics on; 
 proc logistic data=traindata plots=ROC; 
-class   Category  Discount_Applied Gender_Male Gender_Female Payment_Method With_Promo_Code Without_Promo_Code Season Shipping_Type Size Subs 
-	Age Purchase_Amount__USD_ Previous_Purchases Review_Rating Region Primary_Color;
+class   Category  Discount_Applied Gender_Male Gender_Female Payment_Method With_Promo_Code Without_Promo_Code Season Shipping_Type Size Subs Region Primary_Color;
 model Purchase_Category = Age Previous_Purchases Purchase_Amount__USD_ Category Discount_Applied Gender_Male Gender_Female Payment_Method
        With_Promo_Code Without_Promo_Code Season Shipping_Type Size Subs  Region Primary_Color / link = cumlogit details lackfit outroc=troc;  
 score data=testdata out=testpred outroc=vroc;
